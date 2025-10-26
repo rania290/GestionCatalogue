@@ -1,0 +1,73 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary">Ajouter une nouvelle catégorie</h2>
+    <button class="btn btn-outline-secondary" routerLink="/categories">
+      <i class="fas fa-arrow-left"></i> Retour à la liste
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <form #categorieForm="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <!-- Nom de la catégorie -->
+          <div class="col-md-6 mb-3">
+            <label for="nom" class="form-label">Nom de la catégorie *</label>
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              class="form-control"
+              [(ngModel)]="categorie.nom"
+              #nomInput="ngModel"
+              required
+              minlength="2"
+              maxlength="50"
+              placeholder="Ex: Électronique, Vêtements...">
+            <div class="text-danger" *ngIf="nomInput.invalid && nomInput.touched">
+              <span *ngIf="nomInput.errors?.['required']">Le nom est obligatoire</span>
+              <span *ngIf="nomInput.errors?.['minlength']">Minimum 2 caractères</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="row">
+          <div class="col-12 mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+              id="description"
+              name="description"
+              class="form-control"
+              [(ngModel)]="description"
+              rows="3"
+              maxlength="200"
+              placeholder="Description de la catégorie (optionnel)">
+            </textarea>
+            <small class="text-muted">{{ (description || '').length }}/200 caractères</small>
+          </div>
+        </div>
+
+        <!-- Boutons -->
+        <div class="mt-3">
+          <button
+            type="submit"
+            class="btn btn-success me-2"
+            [disabled]="categorieForm.invalid">
+            <i class="fas fa-save"></i> Enregistrer la catégorie
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            routerLink="/categories">
+            <i class="fas fa-times"></i> Annuler
+          </button>
+        </div>
+
+        <div class="mt-2">
+          <small class="text-muted">* Champs obligatoires</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

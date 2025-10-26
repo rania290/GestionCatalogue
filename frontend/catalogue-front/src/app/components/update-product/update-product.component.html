@@ -1,0 +1,113 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Modifier le Produit</h2>
+        <button class="btn btn-outline-secondary" routerLink="/products">
+          <i class="bi bi-arrow-left"></i> Retour
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="isLoading" class="text-center py-5">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div *ngIf="message"
+           [class]="isError ? 'alert alert-danger' : 'alert alert-success'"
+           class="alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" (click)="message = ''"></button>
+      </div>
+
+      <!-- Formulaire -->
+      <div *ngIf="!isLoading" class="card shadow">
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" novalidate>
+
+            <div class="mb-3">
+              <label for="nom" class="form-label">Nom du produit *</label>
+              <input type="text" class="form-control" id="nom"
+                     [(ngModel)]="produit.nom" name="nom" required autocomplete="off">
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="prix" class="form-label">Prix *</label>
+                  <input type="number" class="form-control" id="prix"
+                         [(ngModel)]="produit.prix" name="prix"
+                         step="0.01" min="0.01" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="quantite" class="form-label">Quantité</label>
+                  <input type="number" class="form-control" id="quantite"
+                         [(ngModel)]="produit.quantite" name="quantite" min="0">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="categorie" class="form-label">Catégorie *</label>
+              <select class="form-select" id="categorie"
+                      [(ngModel)]="produit.categorie.id" name="categorieId" required>
+                <option [ngValue]="undefined" disabled>-- Sélectionner une catégorie --</option>
+                <option *ngFor="let cat of categories" [ngValue]="cat.id">
+                  {{ cat.nom }}
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Image du produit</label>
+
+              <div class="border rounded p-4 text-center"
+                   style="cursor: pointer;"
+                   (click)="fileInput.click()">
+
+                <input #fileInput type="file" class="d-none"
+                       (change)="onFileSelected($event)" accept="image/*">
+
+                <div *ngIf="!imagePreview" class="text-muted">
+                  <i class="bi bi-cloud-upload display-4"></i>
+                  <p class="mt-2 mb-1">Cliquez pour sélectionner une image</p>
+                </div>
+
+                <div *ngIf="imagePreview" class="text-center">
+                  <img [src]="imagePreview" alt="Aperçu" class="img-thumbnail mb-2"
+                       style="max-height: 150px;">
+                  <p class="mb-1" [class]="selectedFile ? 'text-success' : 'text-info'">
+                    <i class="bi" [class]="selectedFile ? 'bi-check-circle' : 'bi-image'"></i>
+                    {{ selectedFile ? 'Nouvelle image' : 'Image actuelle' }}
+                  </p>
+                </div>
+              </div>
+
+              <div *ngIf="imagePreview" class="text-center mt-2">
+                <button type="button" class="btn btn-outline-danger btn-sm"
+                        (click)="removeImage()">
+                  <i class="bi bi-trash"></i> Supprimer l'image
+                </button>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <a class="btn btn-outline-secondary" [routerLink]="['/products']" [class.disabled]="isLoading">
+                Retour
+              </a>
+              <button type="submit" class="btn btn-warning" [disabled]="isLoading">
+                <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isLoading ? 'Modification...' : 'Modifier le produit' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

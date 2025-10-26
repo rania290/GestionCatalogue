@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gestion des Catégories</h2>
+    <button class="btn btn-success" routerLink="/add-categorie">
+      <i class="bi bi-plus-circle"></i> Nouvelle Catégorie
+    </button>
+  </div>
+
+  <!-- Messages d'erreur -->
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show">
+    {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-3" *ngIf="!isLoading">
+    <div class="col-md-6">
+      <input type="text"
+             class="form-control"
+             placeholder="Rechercher une catégorie..."
+             [(ngModel)]="searchNom"
+             (ngModelChange)="onSearchChange()">
+    </div>
+  </div>
+
+  <!-- Tableau des catégories -->
+  <div *ngIf="!isLoading" class="row">
+    <div class="col-12">
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+          <th style="width: 100px;">ID</th>
+          <th>Nom</th>
+          <th style="width: 220px;">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngIf="!categories || categories.length === 0">
+          <td colspan="3" class="text-center text-muted">
+            <i class="bi bi-inbox"></i> Aucune catégorie trouvée.
+          </td>
+        </tr>
+        <tr *ngFor="let cat of categories; trackBy: trackById">
+          <td>{{ cat.id }}</td>
+          <td>{{ cat.nom }}</td>
+          <td>
+            <div class="btn-group">
+              <a class="btn btn-warning btn-sm me-1" [routerLink]="['/update-categorie', cat.id]">
+                <i class="bi bi-pencil me-1"></i> Modifier
+              </a>
+              <button (click)="deleteCategorie(cat.id)" class="btn btn-danger btn-sm">
+                <i class="bi bi-trash me-1"></i> Supprimer
+              </button>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

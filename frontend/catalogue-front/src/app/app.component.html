@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/products">
+      <i class="fas fa-box me-2"></i>Catalogue de Produits
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <!-- Produits -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/products" routerLinkActive="active">
+            <i class="fas fa-list me-1"></i>Produits
+          </a>
+        </li>
+
+        <!-- Catégories -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/categories" routerLinkActive="active">
+            <i class="fas fa-tags me-1"></i>Catégories
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid px-3">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="mt-5 py-3 bg-light text-center">
+  <div class="container">
+    <small class="text-muted">
+      &copy; 2025 Gestion Catalogue - Application Angular & Spring Boot
+    </small>
+  </div>
+</footer>
